@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Resume Analyzer</title>
+    <style>
+        /* Center the card box on a soft gray-blue background */
+        body {
+            background-color: #f4f6f9;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* 3-Second White Splash Screen */
+        #splash-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+
+        #splash-screen img {
+            width: 150px;
+            height: 150px;
+        }
+
+        /* Main Card Container matching your sketch */
+        .upload-card {
+            background-color: #ffffff;
+            width: 380px;
+            padding: 35px 30px;
+            border-radius: 16px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        /* Circular '+' button for uploading PDF file */
+        .plus-btn {
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            border: 2px solid #2563eb;
+            background-color: #eff6ff;
+            color: #2563eb;
+            font-size: 34px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .plus-btn:hover {
+            background-color: #2563eb;
+            color: #ffffff;
+        }
+
+        /* Small text showing selected PDF name */
+        .file-status {
+            font-size: 13px;
+            color: #64748b;
+            margin-top: -5px;
+        }
+
+        /* Rectangle text box where user types resume text or conditions */
+        .user-text-box {
+            width: 100%;
+            height: 110px;
+            padding: 12px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 10px;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            color: #1e293b;
+            background-color: #f8fafc;
+            resize: none;
+            box-sizing: border-box;
+        }
+
+        .user-text-box:focus {
+            outline: none;
+            border-color: #2563eb;
+            background-color: #ffffff;
+        }
+
+        /* Pill-shaped Analyze Resume button */
+        .analyze-btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 25px;
+            background-color: #2563eb;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .analyze-btn:hover {
+            background-color: #1d4ed8;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 3-Second Center Logo Splash Screen -->
+    <div id="splash-screen">
+        <img src="{{ url_for('static', filename='logo.png') }}" alt="AI Resume Analyzer Logo">
+    </div>
+
+    <!-- Main Sketch UI Card submitting to the '/analyze' page -->
+    <form class="upload-card" action="/analyze" method="POST" enctype="multipart/form-data">
+        
+        <!-- Hidden PDF file input -->
+        <input type="file" id="resume-input" name="resume" accept=".pdf" hidden>
+
+        <!-- Circular '+' button to upload PDF -->
+        <label for="resume-input" class="plus-btn" title="Upload PDF Resume">+</label>
+        <div class="file-status" id="file-name-display">Attach PDF Resume (Optional)</div>
+
+        <!-- Rectangle box for User Text / Conditions / Resume Content -->
+        <textarea class="user-text-box" name="user_text" placeholder="Write your resume text, target job role, or any condition here..."></textarea>
+
+        <!-- Pill-shaped Submit Button -->
+        <button type="submit" class="analyze-btn">Analyze Resume</button>
+
+    </form>
+
+    <!-- JavaScript for Splash Screen & Showing Selected File Name -->
+    <script>
+        // Hide splash screen after 3 seconds
+        setTimeout(function() {
+            document.getElementById('splash-screen').style.display = 'none';
+        }, 3000);
+
+        // Show selected PDF file name below the '+' button
+        const fileInput = document.getElementById('resume-input');
+        const fileDisplay = document.getElementById('file-name-display');
+
+        fileInput.addEventListener('change', function() {
+            if (fileInput.files.length > 0) {
+                fileDisplay.textContent = "Selected: " + fileInput.files.name;
+                fileDisplay.style.color = "#2563eb";
+            }
+        });
+    </script>
+
+</body>
+</html>

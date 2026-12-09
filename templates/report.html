@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Resume Analysis Report - AI Resume Analyzer</title>
+    <style>
+        /* Clean full-page website background */
+        body {
+            background-color: #f4f6f9;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #1e293b;
+        }
+
+        /* Top Website Navigation Bar */
+        .navbar {
+            background-color: #ffffff;
+            padding: 15px 40px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 20px;
+            font-weight: bold;
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        .brand img {
+            width: 36px;
+            height: 36px;
+        }
+
+        /* Back button on top right */
+        .back-btn {
+            background-color: #eff6ff;
+            color: #2563eb;
+            padding: 10px 20px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            border: 1.5px solid #2563eb;
+            transition: 0.2s;
+        }
+
+        .back-btn:hover {
+            background-color: #2563eb;
+            color: #ffffff;
+        }
+
+        /* Wide Website Container for the Report */
+        .report-container {
+            max-width: 850px;
+            margin: 40px auto;
+            background-color: #ffffff;
+            padding: 40px 50px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            border-top: 6px solid #2563eb;
+            box-sizing: border-box;
+        }
+
+        .report-header {
+            border-bottom: 1.5px solid #e2e8f0;
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+        }
+
+        .report-header h1 {
+            margin: 0;
+            font-size: 24px;
+            color: #0f172a;
+        }
+
+        .report-header p {
+            margin: 6px 0 0 0;
+            font-size: 14px;
+            color: #64748b;
+        }
+
+        /* Preserves exact syntax and line formatting in a larger readable layout */
+        .report-body {
+            white-space: pre-wrap;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 16px;
+            line-height: 1.8;
+            color: #1e293b;
+            background-color: #f8fafc;
+            padding: 25px 30px;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Website Header with Logo and Back Button -->
+    <div class="navbar">
+        <a href="/" class="brand">
+            <img src="{{ url_for('static', filename='logo.png') }}" alt="Logo">
+            <span>AI Resume Analyzer</span>
+        </a>
+        <a href="/" class="back-btn">&larr; Analyze Another Resume</a>
+    </div>
+
+    <!-- Wide Report Page Section -->
+    <div class="report-container">
+        <div class="report-header">
+            <h1>Detailed Resume Analysis Report</h1>
+            <p>Tailored evaluation based on your career domain and instructions</p>
+        </div>
+
+        <!-- Exact same response format & syntax -->
+        <pre class="report-body">{{ result }}</pre>
+    </div>
+
+</body>
+</html>
